@@ -1,0 +1,171 @@
+{
+  "info": {
+    "name": "ExpressEAI API",
+    "_postman_id": "8b8c7a18-6f4c-4eac-9855-8f8e946db1c4",
+    "description": "Koleksi endpoint API Gateway ExpressEAI dengan contoh request/response.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Auth - Register",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Admin\",\n  \"email\": \"admin@example.com\",\n  \"password\": \"password123\",\n  \"role\": \"admin\"\n}"
+        },
+        "url": {
+          "raw": "{{gateway_url}}/api/users/register",
+          "host": ["{{gateway_url}}"],
+          "path": ["api", "users", "register"]
+        }
+      },
+      "response": [
+        {
+          "name": "201 Created",
+          "originalRequest": {},
+          "status": "OK",
+          "code": 200,
+          "body": "{ \"message\": \"User registered successfully\" }"
+        }
+      ]
+    },
+    {
+      "name": "Auth - Login",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"admin@example.com\",\n  \"password\": \"password123\"\n}"
+        },
+        "url": {
+          "raw": "{{gateway_url}}/api/users/login",
+          "host": ["{{gateway_url}}"],
+          "path": ["api", "users", "login"]
+        }
+      },
+      "response": [
+        {
+          "name": "200 OK",
+          "originalRequest": {},
+          "status": "OK",
+          "code": 200,
+          "body": "{ \"message\": \"Login success\", \"token\": \"<JWT>\" }"
+        }
+      ]
+    },
+    {
+      "name": "Bus - Get All",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{jwt_admin}}" }
+        ],
+        "url": {
+          "raw": "{{gateway_url}}/api/buses",
+          "host": ["{{gateway_url}}"],
+          "path": ["api", "buses"]
+        }
+      },
+      "response": [
+        {
+          "name": "200 OK",
+          "originalRequest": {},
+          "status": "OK",
+          "code": 200,
+          "body": "[{ \"id\": 1, \"bus_number\": \"EAI-001\", \"capacity\": 40, \"status\": \"active\" }]"
+        }
+      ]
+    },
+    {
+      "name": "Route - Create",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{jwt_admin}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"origin\": \"Bandung\",\n  \"destination\": \"Jakarta\",\n  \"distance_km\": 150,\n  \"estimated_time_minutes\": 180\n}"
+        },
+        "url": {
+          "raw": "{{gateway_url}}/api/routes",
+          "host": ["{{gateway_url}}"],
+          "path": ["api", "routes"]
+        }
+      },
+      "response": [
+        {
+          "name": "200 OK",
+          "originalRequest": {},
+          "status": "OK",
+          "code": 200,
+          "body": "{ \"message\": \"Route created successfully\" }"
+        }
+      ]
+    },
+    {
+      "name": "Schedule - Get All",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{jwt_admin}}" }
+        ],
+        "url": {
+          "raw": "{{gateway_url}}/api/schedules",
+          "host": ["{{gateway_url}}"],
+          "path": ["api", "schedules"]
+        }
+      },
+      "response": [
+        {
+          "name": "200 OK",
+          "originalRequest": {},
+          "status": "OK",
+          "code": 200,
+          "body": "[{ \"id\": 1, \"bus_id\": 1, \"route_id\": 1, \"departure_time\": \"2025-11-27T06:00:00.000Z\" }]"
+        }
+      ]
+    },
+    {
+      "name": "Tracking - Upsert",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{jwt_admin}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"bus_id\": 1,\n  \"latitude\": -6.9175,\n  \"longitude\": 107.6191,\n  \"speed\": 60,\n  \"status\": \"on-trip\"\n}"
+        },
+        "url": {
+          "raw": "{{gateway_url}}/api/trackings",
+          "host": ["{{gateway_url}}"],
+          "path": ["api", "trackings"]
+        }
+      },
+      "response": [
+        {
+          "name": "200 OK",
+          "originalRequest": {},
+          "status": "OK",
+          "code": 200,
+          "body": "{ \"message\": \"Tracking created\" }"
+        }
+      ]
+    }
+  ],
+  "variable": [
+    { "key": "gateway_url", "value": "http://localhost:4000" },
+    { "key": "jwt_admin", "value": "<paste JWT from login>" }
+  ]
+}
+
